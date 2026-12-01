@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Addis Horizon Hotel</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        Menu &#9776;
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="my-reservations.html">Reservations</a></li>
+        </ul>
+        <div id="navSessionActions" class="nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Contact</span>
+        </nav>
+        <h1>Contact &amp; Property Location</h1>
+        <p>Send a sample inquiry or review the property's demonstration location and reception hours.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <span class="section-eyebrow">Send a Message</span>
+          <h2 class="mb-2">Guest Inquiry Form</h2>
+
+          <div id="contactSuccessAlert" class="alert alert-success d-none" role="status">
+            <span>Thank you! Your demonstration inquiry has been saved to Local Storage for the Admin Portal.</span>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="contactName">Your Name <span class="required-mark">*</span></label>
+              <input type="text" id="contactName" class="form-control" placeholder="e.g., Hanna Girma" aria-describedby="contactNameErr" required>
+              <span id="contactNameErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">Email Address <span class="required-mark">*</span></label>
+              <input type="email" id="contactEmail" class="form-control" placeholder="name@example.com" aria-describedby="contactEmailErr" required>
+              <span id="contactEmailErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject <span class="required-mark">*</span></label>
+              <input type="text" id="contactSubject" class="form-control" placeholder="Room availability or event request" aria-describedby="contactSubjectErr" required>
+              <span id="contactSubjectErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message <span class="required-mark">*</span></label>
+              <textarea id="contactMessage" class="form-control" placeholder="Write your inquiry..." aria-describedby="contactMessageErr" required></textarea>
+              <span id="contactMessageErr" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Submit Message</button>
+          </form>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div class="card">
+            <span class="section-eyebrow">Reception Details (Sample)</span>
+            <h2 class="mb-2">Addis Horizon Hotel</h2>
+            <p class="mb-1"><strong>Address:</strong> Cameroon Street, Bole Medhanialem, Addis Ababa, Ethiopia</p>
+            <p class="mb-1"><strong>Telephone:</strong> +251 11 000 1234 (Sample)</p>
+            <p class="mb-1"><strong>Email:</strong> reservations@addishorizon.demo</p>
+            <p class="mb-0"><strong>Check-in / Check-out:</strong> Check-in from 14:00 &middot; Check-out until 11:00</p>
+          </div>
+
+          <div class="card">
+            <h3 class="mb-1">Prototype Note</h3>
+            <p class="text-muted mb-2">
+              In a production application, contact inquiries would trigger server-side email alerts or CRM ticketing. In this Web Programming I prototype, messages are persisted locally so instructors can verify them inside the Admin Portal.
+            </p>
+            <a href="admin/customers.html" class="btn btn-outline btn-sm">Inspect Messages in Admin Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Addis Horizon Hotel</h3>
+          <p class="text-small">Educational front-end hotel booking prototype built with HTML5, CSS3, and JavaScript.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Portals</h3>
+          <ul class="footer-links">
+            <li><a href="booking.html">Book a Room</a></li>
+            <li><a href="my-reservations.html">Reservations</a></li>
+            <li><a href="admin/login.html">Admin Sign In</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sample Contact</h3>
+          <ul class="footer-links">
+            <li>Bole Medhanialem, Addis Ababa</li>
+            <li>reservations@addishorizon.demo</li>
+          </ul>
+          <button type="button" class="btn btn-outline-light btn-sm mt-2" data-reset-demo>Reset Sample Data</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Addis Horizon Hotel Prototype</span>
+        <span>Client-side validation &amp; Local Storage persistence.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

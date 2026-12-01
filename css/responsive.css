@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Addis Horizon Hotel — Responsive Breakpoints
+   Ensures zero horizontal overflow on desktop, tablet, and mobile widths
+   ========================================================================== */
+
+@media (max-width: 1400px) and (min-width: 961px) {
+  .header-inner {
+    gap: 0.35rem;
+    padding-inline: 1rem;
+  }
+
+  .brand {
+    flex-basis: 22%;
+    min-width: 225px;
+    margin-left: -1rem;
+  }
+
+  .brand-panel-image {
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .site-nav {
+    gap: 0.3rem;
+  }
+
+  .nav-links {
+    gap: 0.12rem;
+  }
+
+  .nav-actions {
+    margin-left: 0.35rem;
+  }
+
+  .nav-links a {
+    min-width: 48px;
+    min-height: 66px;
+    gap: 0.25rem;
+    padding: 0.35rem 0.25rem;
+    font-size: 0.67rem;
+  }
+
+  .nav-links li:not(:last-child) {
+    border-right: 1px solid #e8e4de;
+  }
+
+  .header-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .nav-actions {
+    gap: 0.3rem;
+  }
+
+  .currency-control {
+    gap: 0.2rem;
+  }
+
+  .currency-control .header-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .currency-select {
+    width: 62px;
+    min-width: 62px;
+    max-width: 62px;
+    min-height: 44px;
+    padding: 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  .site-header .nav-actions .btn-sm {
+    min-height: 48px;
+    padding: 0.35rem 0.4rem;
+    border-radius: 10px;
+    font-size: 0.67rem;
+  }
+
+  .btn.theme-toggle {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .theme-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .room-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-form-grid .search-submit-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .search-form-grid .search-submit-wrap .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .header-inner {
+    min-height: 78px;
+    padding-inline: 1rem;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 85px);
+    margin-left: -1rem;
+  }
+
+  .brand-panel-image {
+    height: auto;
+    max-height: 70px;
+    object-fit: contain;
+  }
+
+  .nav-links li:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid #e8e4de;
+  }
+
+  .nav-links a {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: 44px;
+    min-width: 0;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .nav-links a.active::after {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: 86px;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-strong);
+    box-shadow: var(--shadow-lg);
+    padding: 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    display: none;
+    z-index: 950;
+    max-height: calc(100vh - 86px);
+    overflow-y: auto;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    margin-left: 0;
+  }
+
+  .nav-links a {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .filter-layout,
+  .details-layout,
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel,
+  .booking-sidebar-card {
+    position: static;
+  }
+
+  .reservation-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 2.75rem;
+  }
+
+  .hero {
+    min-height: 440px;
+    padding-block: 3.25rem 4.25rem;
+  }
+
+  .room-grid,
+  .gallery-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .search-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .room-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation-card {
+    padding: 1.25rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers &amp; Feedback | Admin Portal</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="admin-body" data-base-path="../">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <div class="admin-shell">
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Administrator navigation">
+      <a href="../index.html" class="admin-brand">
+        <img src="../images/icons/logo.svg" alt="Addis Horizon Hotel logo">
+        <div>
+          <div class="admin-brand-title">Addis Horizon</div>
+          <div class="admin-brand-sub">Admin Portal Demo</div>
+        </div>
+      </a>
+
+      <div class="admin-nav-label">Management</div>
+      <ul class="admin-nav">
+        <li><a href="dashboard.html">Overview &amp; Reports</a></li>
+        <li><a href="rooms.html">Manage Rooms</a></li>
+        <li><a href="bookings.html">Manage Bookings</a></li>
+        <li><a href="customers.html">Customers &amp; Feedback</a></li>
+      </ul>
+
+      <div class="admin-sidebar-footer">
+        <a href="../index.html" class="btn btn-outline-light btn-sm">Public Website</a>
+        <a href="../contact.html" class="btn btn-outline-light btn-sm">Public Contact Form</a>
+        <button type="button" class="btn btn-danger btn-sm" data-reset-demo>Reset Sample Data</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" id="adminMobileToggle" class="admin-mobile-toggle" aria-expanded="false" aria-controls="adminSidebar">
+            Menu &#9776;
+          </button>
+          <div>
+            <h1 style="font-size:1.35rem; margin:0;">Customers, Reviews &amp; Inquiries</h1>
+            <span class="text-small text-muted">Registered demo accounts and messages stored in Local Storage</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="mainContent" class="admin-content">
+        <div id="adminCustomersPage" style="display:flex; flex-direction:column; gap:1.5rem;">
+          <section class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Demo Customer Directory</h2>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Bookings</th>
+                    <th>Est. Total Value</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCustomersTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="grid-2">
+            <section class="admin-panel">
+              <div class="admin-panel-header">
+                <h2>Contact Form Inquiries</h2>
+              </div>
+              <div id="adminMessagesList" style="display:flex; flex-direction:column; gap:0.9rem;"></div>
+            </section>
+
+            <section class="admin-panel">
+              <div class="admin-panel-header">
+                <h2>Sample Guest Reviews</h2>
+              </div>
+              <div id="adminReviewsList" style="display:flex; flex-direction:column; gap:0.9rem;"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</body>
+</html>

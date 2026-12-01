@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Registration (Demo) | Addis Horizon Hotel</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        Menu &#9776;
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="my-reservations.html">Reservations</a></li>
+        </ul>
+        <div id="navSessionActions" class="nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Register</span>
+        </nav>
+        <h1>Create Demo Customer Account</h1>
+        <p>Register a sample customer profile stored locally in your browser for booking demonstrations.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="auth-wrapper card">
+          <div class="alert alert-info mb-2">
+            <span>
+              <strong>Prototype Scope:</strong> Use sample guest details only. Registration writes to <code>localStorage</code> to demonstrate form validation and customer workflow.
+            </span>
+          </div>
+
+          <div id="registerAlert" class="alert alert-danger d-none" role="alert"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label for="regFullName">Full Name <span class="required-mark">*</span></label>
+              <input type="text" id="regFullName" class="form-control" placeholder="e.g., Dawit Tadesse" aria-describedby="regFullNameErr" required>
+              <span id="regFullNameErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Email Address <span class="required-mark">*</span></label>
+              <input type="email" id="regEmail" class="form-control" placeholder="guest@example.com" aria-describedby="regEmailErr" required>
+              <span id="regEmailErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPhone">Phone Number <span class="required-mark">*</span></label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="+251 911 223 344" aria-describedby="regPhoneErr" required>
+              <span id="regPhoneErr" class="field-error"></span>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="regPassword">Demo Password <span class="required-mark">*</span></label>
+                <input type="password" id="regPassword" class="form-control" placeholder="Min 6 characters" aria-describedby="regPasswordErr" required>
+                <span id="regPasswordErr" class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="regConfirmPassword">Confirm Password <span class="required-mark">*</span></label>
+                <input type="password" id="regConfirmPassword" class="form-control" placeholder="Repeat password" aria-describedby="regConfirmErr" required>
+                <span id="regConfirmErr" class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label style="display:flex; align-items:flex-start; gap:0.55rem; font-weight:500;">
+                <input type="checkbox" id="regPrototypeAgree" aria-describedby="regAgreeErr" required>
+                <span>I understand this registration is an educational Local Storage demonstration and not a secure production account.</span>
+              </label>
+              <span id="regAgreeErr" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Create Demo Account</button>
+          </form>
+
+          <p class="text-small text-muted mt-3 mb-0 text-center">
+            Already registered? <a href="login.html"><strong>Sign in here</strong></a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 Addis Horizon Hotel Prototype &middot; Simulated Client-Side Registration</span>
+        <a href="index.html" style="color:var(--color-gold-light);">Return to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/auth-demo.js" defer></script>
+</body>
+</html>

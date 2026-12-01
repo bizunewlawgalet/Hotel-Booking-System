@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Spacious Family Two-Bed Hotel Suite with sitting area and warm daylight">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F1E8"/>
+      <stop offset="100%" stop-color="#E9DFCF"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCE8F2"/>
+      <stop offset="65%" stop-color="#F5E6CC"/>
+      <stop offset="100%" stop-color="#E7C89C"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5B3F28"/>
+      <stop offset="50%" stop-color="#755235"/>
+      <stop offset="100%" stop-color="#523822"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8AD88"/>
+      <stop offset="100%" stop-color="#9B7E58"/>
+    </linearGradient>
+    <linearGradient id="sheetGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAE5DC"/>
+    </linearGradient>
+    <linearGradient id="throwGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1F4E46"/>
+      <stop offset="50%" stop-color="#286359"/>
+      <stop offset="100%" stop-color="#1B433C"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFE6A3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Room Backdrop Walls & Ceiling -->
+  <rect width="1200" height="620" fill="url(#wallGrad)"/>
+  <rect y="620" width="1200" height="280" fill="url(#floorGrad)"/>
+  <line x1="0" y1="620" x2="1200" y2="620" stroke="#A68B66" stroke-width="3"/>
+
+  <!-- Large Panoramic Window (Left-Center) -->
+  <rect x="65" y="75" width="380" height="390" rx="6" fill="#2A343E" stroke="#4D3725" stroke-width="10"/>
+  <rect x="80" y="90" width="350" height="360" fill="url(#skyGrad)"/>
+  <!-- Addis Hills Silhouette -->
+  <path d="M80 385 Q165 335 255 365 T430 355 L430 450 L80 450 Z" fill="#8EA29B" opacity="0.65"/>
+  <path d="M80 410 Q190 375 310 400 T430 390 L430 450 L80 450 Z" fill="#5D746D" opacity="0.75"/>
+  <!-- Window Mullions & Sheer Curtains -->
+  <line x1="255" y1="90" x2="255" y2="450" stroke="#2A343E" stroke-width="6"/>
+  <path d="M80 90 L135 90 L118 450 L80 450 Z" fill="#FFFFFF" opacity="0.52"/>
+  <path d="M380 90 L430 90 L430 450 L395 450 Z" fill="#FFFFFF" opacity="0.52"/>
+
+  <!-- Wall Art Above Beds -->
+  <rect x="520" y="130" width="145" height="105" rx="3" fill="#FFFDF9" stroke="#B8863B" stroke-width="5"/>
+  <circle cx="592" cy="182" r="28" fill="#D5AB66" opacity="0.55"/>
+  <path d="M540 212 L592 162 L645 212 Z" fill="#1F4E46" opacity="0.8"/>
+
+  <rect x="915" y="130" width="145" height="105" rx="3" fill="#FFFDF9" stroke="#B8863B" stroke-width="5"/>
+  <circle cx="987" cy="182" r="28" fill="#1F4E46" opacity="0.45"/>
+  <path d="M935 212 L987 158 L1040 212 Z" fill="#B8863B" opacity="0.82"/>
+
+  <!-- Wooden Headboard Panel Spanning Both Queen Beds -->
+  <rect x="465" y="295" width="665" height="225" rx="10" fill="url(#woodGrad)"/>
+  <rect x="478" y="308" width="639" height="199" rx="6" fill="none" stroke="#8F6A47" stroke-width="2" opacity="0.55"/>
+
+  <!-- Ambient Lamp Glows -->
+  <circle cx="798" cy="335" r="95" fill="url(#lampGlow)"/>
+  <circle cx="432" cy="365" r="75" fill="url(#lampGlow)"/>
+
+  <!-- Center Nightstand & Brass Lamp -->
+  <rect x="758" y="455" width="80" height="145" rx="5" fill="#462F1D"/>
+  <rect x="765" y="465" width="66" height="48" rx="3" fill="#5E412A"/>
+  <circle cx="798" cy="489" r="4" fill="#D5AB66"/>
+  <rect x="793" y="405" width="10" height="50" fill="#B8863B"/>
+  <path d="M770 405 L826 405 L816 365 L780 365 Z" fill="#FFF8E8" stroke="#C99A4E" stroke-width="2"/>
+
+  <!-- Queen Bed 1 (Left) -->
+  <g>
+    <rect x="485" y="478" width="248" height="148" rx="8" fill="#462F1D"/>
+    <rect x="490" y="438" width="238" height="125" rx="12" fill="url(#sheetGrad)" stroke="#DDD5C7" stroke-width="2"/>
+    <!-- Pillows -->
+    <rect x="505" y="410" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="2"/>
+    <rect x="615" y="410" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="2"/>
+    <!-- Woven Accent Throw -->
+    <rect x="490" y="512" width="238" height="58" rx="6" fill="url(#throwGrad)"/>
+    <line x1="490" y1="528" x2="728" y2="528" stroke="#D5AB66" stroke-width="3" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- Queen Bed 2 (Right) -->
+  <g>
+    <rect x="862" y="478" width="248" height="148" rx="8" fill="#462F1D"/>
+    <rect x="867" y="438" width="238" height="125" rx="12" fill="url(#sheetGrad)" stroke="#DDD5C7" stroke-width="2"/>
+    <!-- Pillows -->
+    <rect x="882" y="410" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="2"/>
+    <rect x="992" y="410" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="2"/>
+    <!-- Woven Accent Throw -->
+    <rect x="867" y="512" width="238" height="58" rx="6" fill="url(#throwGrad)"/>
+    <line x1="867" y1="528" x2="1105" y2="528" stroke="#D5AB66" stroke-width="3" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- Cozy Sitting Area Sofa & Coffee Table (Foreground Left) -->
+  <g>
+    <!-- Area Rug -->
+    <polygon points="75,675 435,675 495,845 35,845" fill="#EDE4D5" stroke="#B8863B" stroke-width="3"/>
+    <polygon points="100,695 412,695 462,825 62,825" fill="none" stroke="#1F4E46" stroke-width="2" stroke-dasharray="14 8" opacity="0.6"/>
+
+    <!-- Sofa -->
+    <rect x="85" y="510" width="275" height="145" rx="18" fill="#C9A875"/>
+    <rect x="102" y="560" width="241" height="90" rx="12" fill="#DFC396"/>
+    <!-- Sofa Armrests -->
+    <rect x="78" y="545" width="34" height="115" rx="12" fill="#B6925C"/>
+    <rect x="332" y="545" width="34" height="115" rx="12" fill="#B6925C"/>
+    <!-- Accent Cushions -->
+    <rect x="115" y="532" width="52" height="48" rx="10" fill="#1F4E46" transform="rotate(-6 141 556)"/>
+    <rect x="276" y="532" width="52" height="48" rx="10" fill="#B8863B" transform="rotate(6 302 556)"/>
+    <!-- Legs -->
+    <rect x="96" y="655" width="12" height="24" rx="3" fill="#462F1D"/>
+    <rect x="336" y="655" width="12" height="24" rx="3" fill="#462F1D"/>
+
+    <!-- Round Coffee Table -->
+    <ellipse cx="255" cy="750" rx="88" ry="26" fill="#523822"/>
+    <ellipse cx="255" cy="744" rx="88" ry="24" fill="#7B5738"/>
+    <rect x="247" y="768" width="16" height="40" fill="#462F1D"/>
+    <ellipse cx="255" cy="808" rx="44" ry="10" fill="#3B2616"/>
+    <!-- Coffee Tray -->
+    <ellipse cx="255" cy="742" rx="34" ry="10" fill="#D5AB66"/>
+    <rect x="242" y="724" width="12" height="16" rx="3" fill="#FFFFFF"/>
+    <rect x="260" y="726" width="12" height="14" rx="3" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Potted Fiddle Plant -->
+  <rect x="392" y="578" width="52" height="62" rx="8" fill="#B8863B"/>
+  <ellipse cx="418" cy="578" rx="26" ry="7" fill="#8B6328"/>
+  <path d="M418 578 Q410 510 385 480" fill="none" stroke="#1F4E46" stroke-width="5"/>
+  <path d="M418 578 Q425 505 445 470" fill="none" stroke="#1F4E46" stroke-width="5"/>
+  <ellipse cx="382" cy="472" rx="22" ry="14" fill="#2A655A" transform="rotate(-25 382 472)"/>
+  <ellipse cx="448" cy="462" rx="24" ry="15" fill="#357A6D" transform="rotate(20 448 462)"/>
+  <ellipse cx="416" cy="495" rx="20" ry="13" fill="#1F4E46"/>
+</svg>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Room | Addis Horizon Hotel</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <div class="prototype-bar">
+    <strong>Educational Prototype:</strong> Reservations validate dates, capacity, and overlap rules, then save a confirmation reference in Local Storage.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        Menu &#9776;
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="my-reservations.html">Reservations</a></li>
+        </ul>
+        <div id="navSessionActions" class="nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner no-print">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <a href="rooms.html">Rooms</a> <span>/</span> <span>Reservation Form</span>
+        </nav>
+        <h1>Complete Your Reservation</h1>
+        <p>Select your stay dates, review room capacity and availability, and confirm your demonstration booking.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="bookingFormSection" class="booking-layout">
+          <div class="card">
+            <h2 class="mb-1">Reservation &amp; Guest Details</h2>
+            <p class="text-muted mb-2">Fields marked with <span class="required-mark">*</span> are required. Overlapping dates on active bookings are automatically blocked.</p>
+
+            <div id="bookingAvailabilityBanner" class="alert alert-info d-none" role="status"></div>
+            <div id="bookingFormAlert" class="alert alert-danger d-none" role="alert"></div>
+
+            <form id="bookingForm" novalidate>
+              <div class="form-group">
+                <label for="bookingRoomId">Select Active Room <span class="required-mark">*</span></label>
+                <select id="bookingRoomId" class="form-control" aria-describedby="bookingRoomErr" required></select>
+                <span id="bookingRoomErr" class="field-error"></span>
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="bookingCheckIn">Check-in Date <span class="required-mark">*</span></label>
+                  <input type="date" id="bookingCheckIn" class="form-control" aria-describedby="bookingCheckInErr" required>
+                  <span id="bookingCheckInErr" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingCheckOut">Check-out Date <span class="required-mark">*</span></label>
+                  <input type="date" id="bookingCheckOut" class="form-control" aria-describedby="bookingCheckOutErr" required>
+                  <span id="bookingCheckOutErr" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingGuests">Number of Guests <span class="required-mark">*</span></label>
+                  <input type="number" id="bookingGuests" class="form-control" min="1" value="1" aria-describedby="bookingGuestsErr" required>
+                  <span id="guestsCapacityHint" class="field-hint"></span>
+                  <span id="bookingGuestsErr" class="field-error"></span>
+                </div>
+              </div>
+
+              <hr style="border:0; border-top:1px solid var(--color-border); margin-block:1.25rem;">
+
+              <h3 class="mb-2">Primary Guest Information</h3>
+              <div class="form-group">
+                <label for="guestName">Full Name <span class="required-mark">*</span></label>
+                <input type="text" id="guestName" class="form-control" placeholder="e.g., Sample Guest" aria-describedby="guestNameErr" required>
+                <span id="guestNameErr" class="field-error"></span>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="guestEmail">Email Address <span class="required-mark">*</span></label>
+                  <input type="email" id="guestEmail" class="form-control" placeholder="guest@example.com" aria-describedby="guestEmailErr" required>
+                  <span id="guestEmailErr" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="guestPhone">Contact Phone <span class="required-mark">*</span></label>
+                  <input type="tel" id="guestPhone" class="form-control" placeholder="+251 911 000 101" aria-describedby="guestPhoneErr" required>
+                  <span id="guestPhoneErr" class="field-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Optional Add-on Services (Shown Separately)</label>
+                <div id="addonsContainer" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="specialRequests">Special Requests (Optional)</label>
+                <textarea id="specialRequests" class="form-control" placeholder="Arrival time, extra pillows, dietary notes..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label style="display:flex; align-items:flex-start; gap:0.55rem; font-weight:500;">
+                  <input type="checkbox" id="bookingConfirmTerms" aria-describedby="bookingConfirmErr" required>
+                  <span>I acknowledge this is a Web Programming I prototype reservation (sample ETB pricing, no real payment processing).</span>
+                </label>
+                <span id="bookingConfirmErr" class="field-error"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Confirm Reservation</button>
+            </form>
+          </div>
+
+          <aside id="bookingSummaryPanel" class="booking-sidebar-card" aria-label="Live booking cost summary">
+            <p class="text-muted">Calculating reservation summary...</p>
+          </aside>
+        </div>
+
+        <div id="bookingConfirmationSection" class="d-none"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Addis Horizon Hotel</h3>
+          <p class="text-small">Educational front-end hotel booking prototype built with HTML5, CSS3, and JavaScript.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Portals</h3>
+          <ul class="footer-links">
+            <li><a href="my-reservations.html">Reservations</a></li>
+            <li><a href="login.html">Customer Sign In</a></li>
+            <li><a href="admin/login.html">Admin Sign In</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sample Contact</h3>
+          <ul class="footer-links">
+            <li>Bole Medhanialem, Addis Ababa</li>
+            <li>reservations@addishorizon.demo</li>
+          </ul>
+          <button type="button" class="btn btn-outline-light btn-sm mt-2" data-reset-demo>Reset Sample Data</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Addis Horizon Hotel Prototype</span>
+        <span>All bookings saved in current browser Local Storage.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</body>
+</html>

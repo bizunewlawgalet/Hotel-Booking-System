@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Addis Horizon Hotel Emblem">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4A75A"/>
+      <stop offset="100%" stop-color="#9A6B26"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#131B24" stroke="url(#goldGrad)" stroke-width="2.5"/>
+  <path d="M18 46V26L32 16L46 26V46" fill="none" stroke="url(#goldGrad)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 46V35H38V46" fill="none" stroke="#F8F5EF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="26" r="3" fill="url(#goldGrad)"/>
+  <line x1="14" y1="46" x2="50" y2="46" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

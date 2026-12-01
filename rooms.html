@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms &amp; Availability | Addis Horizon Hotel</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        Menu &#9776;
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="my-reservations.html">Reservations</a></li>
+        </ul>
+        <div id="navSessionActions" class="nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Rooms</span>
+        </nav>
+        <h1>Rooms &amp; Suites Directory</h1>
+        <p>Filter rooms by category, guest capacity, nightly rate, or check-in and check-out availability.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container filter-layout">
+        <aside class="filter-panel" aria-label="Filter rooms">
+          <h2 style="font-size: 1.2rem;" class="mb-2">Search &amp; Filter</h2>
+          <form id="roomsFilterForm" novalidate>
+            <div class="form-group">
+              <label for="filterKeyword">Keyword or Facility</label>
+              <input type="search" id="filterKeyword" class="form-control" placeholder="e.g., Wi-Fi, Breakfast, R102">
+            </div>
+
+            <div class="form-group">
+              <label for="filterCategory">Room Category</label>
+              <select id="filterCategory" class="form-control">
+                <option value="All">All Categories</option>
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Family">Family</option>
+                <option value="Suite">Suite</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filterGuests">Minimum Guests</label>
+              <input type="number" id="filterGuests" class="form-control" min="1" max="10" value="1">
+            </div>
+
+            <div class="form-group">
+              <label for="filterMaxRate">Max Nightly Rate (selected currency)</label>
+              <select id="filterMaxRate" class="form-control">
+                <option value="">Any Price</option>
+                <option value="2000" data-etb="2000" data-currency-prefix="Up to ">Up to 2,000 ETB</option>
+                <option value="3000" data-etb="3000" data-currency-prefix="Up to ">Up to 3,000 ETB</option>
+                <option value="4000" data-etb="4000" data-currency-prefix="Up to ">Up to 4,000 ETB</option>
+                <option value="6000" data-etb="6000" data-currency-prefix="Up to ">Up to 6,000 ETB</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filterCheckIn">Check-in Date</label>
+              <input type="date" id="filterCheckIn" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label for="filterCheckOut">Check-out Date</label>
+              <input type="date" id="filterCheckOut" class="form-control" aria-describedby="filterCheckOutErr">
+              <span id="filterCheckOutErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:0.5rem; font-weight:500;">
+                <input type="checkbox" id="filterAvailableOnly">
+                <span>Hide unavailable / inactive rooms</span>
+              </label>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.6rem;">
+              <button type="submit" class="btn btn-primary">Apply Filters</button>
+              <button type="button" id="resetFiltersBtn" class="btn btn-outline">Reset Filters</button>
+            </div>
+          </form>
+        </aside>
+
+        <div>
+          <div id="roomsValidationAlert" class="alert alert-danger d-none" role="alert"></div>
+
+          <div class="results-toolbar">
+            <strong id="resultsCount">Loading rooms...</strong>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <label for="sortRooms" class="text-small" style="font-weight:600;">Sort by:</label>
+              <select id="sortRooms" class="form-control" style="width:auto; min-height:36px; padding-block:0.3rem;">
+                <option value="featured">Featured First</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="capacity-desc">Capacity: Largest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="roomsCatalogGrid" class="room-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Addis Horizon Hotel</h3>
+          <p class="text-small">Educational hotel booking prototype using HTML5, CSS3, JavaScript, and browser Local Storage.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Portals</h3>
+          <ul class="footer-links">
+            <li><a href="booking.html">Book a Room</a></li>
+            <li><a href="my-reservations.html">Reservations</a></li>
+            <li><a href="admin/login.html">Admin Sign In</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sample Contact</h3>
+          <ul class="footer-links">
+            <li>Bole Medhanialem, Addis Ababa</li>
+            <li>reservations@addishorizon.demo</li>
+          </ul>
+          <button type="button" class="btn btn-outline-light btn-sm mt-2" data-reset-demo>Reset Sample Data</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Addis Horizon Hotel Prototype</span>
+        <span>Prices can be displayed in ETB or a selected currency equivalent.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/rooms.js" defer></script>
+</body>
+</html>

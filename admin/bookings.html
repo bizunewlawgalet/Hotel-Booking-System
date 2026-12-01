@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Bookings | Admin Portal</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="admin-body" data-base-path="../">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <div class="admin-shell">
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Administrator navigation">
+      <a href="../index.html" class="admin-brand">
+        <img src="../images/icons/logo.svg" alt="Addis Horizon Hotel logo">
+        <div>
+          <div class="admin-brand-title">Addis Horizon</div>
+          <div class="admin-brand-sub">Admin Portal Demo</div>
+        </div>
+      </a>
+
+      <div class="admin-nav-label">Management</div>
+      <ul class="admin-nav">
+        <li><a href="dashboard.html">Overview &amp; Reports</a></li>
+        <li><a href="rooms.html">Manage Rooms</a></li>
+        <li><a href="bookings.html">Manage Bookings</a></li>
+        <li><a href="customers.html">Customers &amp; Feedback</a></li>
+      </ul>
+
+      <div class="admin-sidebar-footer">
+        <a href="../index.html" class="btn btn-outline-light btn-sm">Public Website</a>
+        <a href="../booking.html" class="btn btn-outline-light btn-sm">Create Test Booking</a>
+        <button type="button" class="btn btn-danger btn-sm" data-reset-demo>Reset Sample Data</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" id="adminMobileToggle" class="admin-mobile-toggle" aria-expanded="false" aria-controls="adminSidebar">
+            Menu &#9776;
+          </button>
+          <div>
+            <h1 style="font-size:1.35rem; margin:0;">Manage Bookings</h1>
+            <span class="text-small text-muted">Filter, inspect, confirm, complete, or cancel reservations</span>
+          </div>
+        </div>
+        <button type="button" id="exportBookingsCsvBtn" class="btn btn-outline btn-sm">Export Filtered CSV</button>
+      </header>
+
+      <main id="mainContent" class="admin-content">
+        <div id="adminBookingsPage">
+          <section class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Reservation Records</h2>
+              <span id="adminBookingsSummary" class="text-small text-muted">Loading...</span>
+            </div>
+
+            <div class="admin-filter-row">
+              <input type="search" id="adminBookingSearch" class="form-control" placeholder="Search reference, guest, email..." style="min-width:240px;">
+              <select id="adminBookingStatusFilter" class="form-control">
+                <option value="All">All Statuses</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <select id="adminBookingRoomFilter" class="form-control">
+                <option value="All">All Rooms</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Stay Window</th>
+                    <th>Est. Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBookingsTbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/booking.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign In | Addis Horizon Hotel</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <img src="../images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+      <a href="../index.html" class="btn btn-outline btn-sm">Public Website</a>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="section">
+      <div class="container">
+        <div class="auth-wrapper card">
+          <span class="section-eyebrow">Admin Portal</span>
+          <h1 class="section-title">Administrator Sign In</h1>
+          <div class="alert alert-warning">
+            <span>
+              Demo credentials: <code>admin@addishorizon.demo</code> / <code>admin1234</code>.
+              This client-side sign-in is for demonstration only and is not production security.
+            </span>
+          </div>
+          <div id="adminLoginAlert" class="alert alert-danger d-none" role="alert"></div>
+          <form id="adminLoginForm">
+            <div class="form-group">
+              <label for="adminLoginEmail">Admin Email</label>
+              <input type="email" id="adminLoginEmail" class="form-control" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+              <label for="adminLoginPassword">Password</label>
+              <input type="password" id="adminLoginPassword" class="form-control" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Sign In to Admin Portal</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Sign In (Demo) | Addis Horizon Hotel</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <div class="prototype-bar">
+    <strong>Security Awareness Notice:</strong> Browser Local Storage sign-in is a classroom prototype only. Do not use real passwords.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        Menu &#9776;
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="my-reservations.html">Reservations</a></li>
+        </ul>
+        <div id="navSessionActions" class="nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Sign In</span>
+        </nav>
+        <h1>Customer Sign In (Prototype Demo)</h1>
+        <p>Access your simulated guest profile to pre-fill booking forms and inspect your reservations.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="auth-wrapper card">
+          <div class="alert alert-warning mb-2">
+            <span>
+              <strong>Prototype Notice:</strong> Authentication is simulated in browser Local Storage without server verification. Sample account: <code>guest@addishorizon.demo</code> / <code>demo1234</code>.
+            </span>
+          </div>
+
+          <div id="loginAlert" class="alert alert-danger d-none" role="alert"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">Email Address <span class="required-mark">*</span></label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="guest@addishorizon.demo" aria-describedby="loginEmailErr" required>
+              <span id="loginEmailErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Demonstration Password <span class="required-mark">*</span></label>
+              <input type="password" id="loginPassword" class="form-control" placeholder="Enter demo password" aria-describedby="loginPasswordErr" required>
+              <span id="loginPasswordErr" class="field-error"></span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.75rem;">
+              <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+              <button type="button" id="demoQuickLoginBtn" class="btn btn-gold">
+                One-Click Sign In as Sample Guest
+              </button>
+            </div>
+          </form>
+
+          <p class="text-small text-muted mt-3 mb-0 text-center">
+            New to the prototype? <a href="register.html"><strong>Create a demo customer account</strong></a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 Addis Horizon Hotel Prototype &middot; Simulated Client-Side Auth</span>
+        <a href="index.html" style="color:var(--color-gold-light);">Return to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/auth-demo.js" defer></script>
+</body>
+</html>

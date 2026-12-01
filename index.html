@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Addis Horizon Hotel | Web-Based Hotel Booking &amp; Reservation System</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        Menu &#9776;
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="my-reservations.html">Reservations</a></li>
+        </ul>
+        <div id="navSessionActions" class="nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero">
+      <img src="images/hotel/hero-hotel.jpg" alt="Addis Horizon Hotel sunlit stone facade and main entrance" class="hero-bg">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="hero-badge">Bole Sub-City &middot; Addis Ababa, Ethiopia</span>
+        <h1>Refined Comfort &amp; Effortless Room Reservations</h1>
+        <p class="hero-lead">
+          Explore curated room categories, verify date availability in real time, and estimate your stay in ETB or a selected currency equivalent.
+        </p>
+        <div class="hero-actions">
+          <a href="rooms.html" class="btn btn-gold btn-lg">Explore All Rooms</a>
+          <a href="booking.html" class="btn btn-outline-light btn-lg">Reserve Now</a>
+        </div>
+        <a href="#availabilitySearch" class="hero-scroll-link" data-scroll-next>
+          Scroll to availability <span aria-hidden="true">&darr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="availabilitySearch" class="container search-bar-wrapper home-scroll-target" aria-label="Room availability search">
+      <div class="search-card">
+        <form id="roomSearchForm" novalidate>
+          <div id="homeSearchError" class="alert alert-danger d-none" role="alert"></div>
+          <div class="search-form-grid">
+            <div class="form-group mb-0">
+              <label for="checkIn">Check-in</label>
+              <input type="date" id="checkIn" class="form-control" aria-describedby="checkInErr" required>
+              <span id="checkInErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group mb-0">
+              <label for="checkOut">Check-out</label>
+              <input type="date" id="checkOut" class="form-control" aria-describedby="checkOutErr" required>
+              <span id="checkOutErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group mb-0">
+              <label for="guests">Guests</label>
+              <input type="number" id="guests" class="form-control" min="1" max="8" value="2" aria-describedby="guestsErr" required>
+              <span id="guestsErr" class="field-error"></span>
+            </div>
+
+            <div class="form-group mb-0">
+              <label for="searchCategory">Room Category</label>
+              <select id="searchCategory" class="form-control">
+                <option value="All">All Categories</option>
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Family">Family</option>
+                <option value="Suite">Suite</option>
+              </select>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="search-submit-wrap">
+              <button type="submit" class="btn btn-primary btn-lg">Search Rooms</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="section-scroll-control">
+        <a href="#featuredAccommodations" class="section-scroll-link" data-scroll-next>
+          Continue <span aria-hidden="true">&darr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="featuredAccommodations" class="section home-scroll-target">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Accommodations</span>
+            <h2 class="section-title">Featured Guest Rooms &amp; Suites</h2>
+            <p class="section-subtitle">
+              Sample room categories illustrating nightly rates, guest capacities, and included facilities.
+            </p>
+          </div>
+          <a href="rooms.html" class="btn btn-outline">View Full Catalog &rarr;</a>
+        </div>
+
+        <div id="featuredRoomsGrid" class="room-grid"></div>
+        <div class="section-scroll-control">
+          <a href="#whyStay" class="section-scroll-link" data-scroll-next>
+            Continue <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="whyStay" class="section section-muted home-scroll-target">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Seasonal Packages &amp; Highlights</span>
+            <h2 class="section-title">Why Stay With Addis Horizon</h2>
+          </div>
+          <a href="facilities.html" class="btn btn-outline">Explore Facilities</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#9749;</span>
+            <h3>Complimentary Morning Coffee &amp; Dining</h3>
+            <p class="text-muted mb-0">
+              Deluxe and Suite stays feature freshly brewed Ethiopian highland coffee and breakfast overlooking Bole Boulevard.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#128197;</span>
+            <h3>Instant Overlap Validation</h3>
+            <p class="text-muted mb-0">
+              Client-side booking rules check stored active reservations to detect overlapping stay dates before confirming.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">&#128179;</span>
+            <h3>Transparent Stay Cost Breakdown</h3>
+            <p class="text-muted mb-0">
+              Nightly room charges and optional services are calculated automatically and shown separately prior to booking.
+            </p>
+          </article>
+        </div>
+        <div class="section-scroll-control">
+          <a href="#guestImpressions" class="section-scroll-link" data-scroll-next>
+            Continue <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="guestImpressions" class="section home-scroll-target">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Guest Impressions</span>
+            <h2 class="section-title">Recent Prototype Reviews</h2>
+          </div>
+          <a href="my-reservations.html" class="btn btn-outline">Manage Reservations</a>
+        </div>
+
+        <div id="homeReviewsGrid" class="grid-3"></div>
+        <div class="section-scroll-control">
+          <a href="#siteFooter" class="section-scroll-link" data-scroll-next>
+            Continue <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer home-scroll-target">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Addis Horizon Hotel</h3>
+          <p class="text-small">
+            A Web Programming I demonstration project implementing semantic HTML5, responsive CSS3, and client-side JavaScript with Local Storage persistence.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Room Listings</a></li>
+            <li><a href="facilities.html">Facilities &amp; Services</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="about.html">About Hotel</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Guest &amp; Admin</h3>
+          <ul class="footer-links">
+            <li><a href="booking.html">Book a Room</a></li>
+            <li><a href="my-reservations.html">Reservations</a></li>
+            <li><a href="login.html">Customer Sign In</a></li>
+            <li><a href="register.html">Register Demo Account</a></li>
+            <li><a href="admin/login.html">Admin Sign In (Demo)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sample Contact</h3>
+          <ul class="footer-links">
+            <li>Bole Medhanialem, Addis Ababa, Ethiopia</li>
+            <li>Tel: +251 11 000 1234 (Sample)</li>
+            <li>Email: reservations@addishorizon.demo</li>
+          </ul>
+          <button type="button" class="btn btn-outline-light btn-sm mt-2" data-reset-demo>Reset Sample Data</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Addis Horizon Hotel Prototype &middot; Academic Web Programming I Project</span>
+        <span>Data persists in this browser profile only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/rooms.js" defer></script>
+</body>
+</html>

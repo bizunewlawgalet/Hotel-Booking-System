@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Addis Horizon Hotel</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        Menu &#9776;
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="my-reservations.html">Reservations</a></li>
+        </ul>
+        <div id="navSessionActions" class="nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>About Us</span>
+        </nav>
+        <h1>Warm Ethiopian Hospitality Meets Modern Booking Clarity</h1>
+        <p>Learn about Addis Horizon Hotel, our location in Addis Ababa, and the educational architecture behind this web reservation prototype.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items: center;">
+        <div>
+          <span class="section-eyebrow">Our Story</span>
+          <h2 class="section-title">Designed for Comfort, Built for Clarity</h2>
+          <p>
+            Situated minutes from Bole International Airport, Addis Horizon Hotel represents an original boutique property crafted for travelers seeking tranquil guest rooms, dependable business facilities, and personalized service.
+          </p>
+          <p>
+            From an engineering standpoint, this website serves as the practical implementation for the <strong>Web Programming I</strong> project documentation. It replaces fragmented manual reservation logs with a unified front-end system where guests browse room categories, validate stay dates, calculate currency estimates, and inspect booking records in one place.
+          </p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;" class="mt-2">
+            <a href="rooms.html" class="btn btn-primary">Explore Rooms</a>
+            <a href="contact.html" class="btn btn-outline">Contact Property</a>
+          </div>
+        </div>
+        <div>
+          <img src="images/hotel/hotel-lounge.jpg" alt="Warm walnut hotel lobby lounge and espresso terrace" style="border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Prototype Scope &amp; Architecture</span>
+            <h2 class="section-title">How This System Works</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Public &amp; Discovery Layer</h3>
+            <p class="text-muted mb-0">
+              Visitors inspect hotel facilities, photo galleries, contact details, and dynamically filtered room cards sorted by rate, guest capacity, and category.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Client-Side Booking Logic</h3>
+            <p class="text-muted mb-0">
+              JavaScript validates check-in and check-out dates, enforces room capacity limits, detects overlapping active bookings, and generates unique <code>HB-YYYY-XXXX</code> references.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Admin &amp; Persistence Demo</h3>
+            <p class="text-muted mb-0">
+              Local Storage stores demonstration rooms, customers, bookings, and messages in the current browser, powering both the Customer Portal and Admin Dashboard.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Addis Horizon Hotel</h3>
+          <p class="text-small">Educational front-end hotel booking prototype built with HTML5, CSS3, and JavaScript.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Portals</h3>
+          <ul class="footer-links">
+            <li><a href="booking.html">Make a Reservation</a></li>
+            <li><a href="my-reservations.html">Reservations</a></li>
+            <li><a href="admin/login.html">Admin Sign In</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sample Contact</h3>
+          <ul class="footer-links">
+            <li>Bole Medhanialem, Addis Ababa</li>
+            <li>reservations@addishorizon.demo</li>
+          </ul>
+          <button type="button" class="btn btn-outline-light btn-sm mt-2" data-reset-demo>Reset Sample Data</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Addis Horizon Hotel Prototype</span>
+        <span>HTML5 &middot; CSS3 &middot; ES6+ JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

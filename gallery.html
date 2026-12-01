@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery | Addis Horizon Hotel</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/icons/brand-header.png" alt="Addis Horizon Hotel - Addis Ababa Hospitality" class="brand-panel-image">
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        Menu &#9776;
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="my-reservations.html">Reservations</a></li>
+        </ul>
+        <div id="navSessionActions" class="nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Gallery</span>
+        </nav>
+        <h1>Hotel &amp; Room Gallery</h1>
+        <p>Click any photograph below to inspect an enlarged view, or filter by property area.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tab-bar" role="group" aria-label="Gallery category filter">
+          <button type="button" class="tab-btn active" data-gallery-filter="all">All Photos</button>
+          <button type="button" class="tab-btn" data-gallery-filter="hotel">Hotel &amp; Dining</button>
+          <button type="button" class="tab-btn" data-gallery-filter="rooms">Guest Rooms</button>
+          <button type="button" class="tab-btn" data-gallery-filter="wellness">Wellness &amp; Spa</button>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid">
+          <article class="gallery-item" data-category="hotel" tabindex="0">
+            <img src="images/hotel/hero-hotel.jpg" alt="Addis Horizon Hotel exterior travertine facade at golden hour" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Hotel Facade &amp; Courtyard Entrance</strong>
+              <span>Exterior &middot; Bole Sub-City</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="hotel" tabindex="0">
+            <img src="images/hotel/hotel-lounge.jpg" alt="Walnut wood hotel lobby lounge and sunlit cafe terrace" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Zemen Espresso Lounge &amp; Terrace</strong>
+              <span>Dining &amp; Social Spaces</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="wellness" tabindex="0">
+            <img src="images/hotel/hotel-spa.jpg" alt="Tranquil hotel courtyard pool and stone spa columns" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Courtyard Pool &amp; Wellness Spa</strong>
+              <span>Wellness &amp; Relaxation</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/rooms/standard-room.jpg" alt="Contemporary Standard queen hotel room in soft morning light" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Standard Queen Room (R101)</strong>
+              <span><span class="currency-display" data-etb="1500">1,500 ETB</span> / Night &middot; 2 Guests</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/rooms/deluxe-room.jpg" alt="Deluxe hotel room with panoramic city view and velvet chair" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Deluxe City View Room (R102)</strong>
+              <span><span class="currency-display" data-etb="2500">2,500 ETB</span> / Night &middot; Breakfast Included</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/rooms/family-room.svg" alt="Family Two-Bed Suite architectural illustration with sitting area" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Family Two-Bed Suite (R201)</strong>
+              <span><span class="currency-display" data-etb="3800">3,800 ETB</span> / Night &middot; 4 Guests</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/rooms/suite-room.jpg" alt="Executive Suite living lounge with curved sofa and city skyline" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Horizon Executive Suite (R301)</strong>
+              <span><span class="currency-display" data-etb="5500">5,500 ETB</span> / Night &middot; Living Lounge</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Addis Horizon Hotel</h3>
+          <p class="text-small">Educational front-end hotel booking prototype built with HTML5, CSS3, and JavaScript.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Portals</h3>
+          <ul class="footer-links">
+            <li><a href="booking.html">Book a Room</a></li>
+            <li><a href="my-reservations.html">Reservations</a></li>
+            <li><a href="admin/login.html">Admin Sign In</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sample Contact</h3>
+          <ul class="footer-links">
+            <li>Bole Medhanialem, Addis Ababa</li>
+            <li>reservations@addishorizon.demo</li>
+          </ul>
+          <button type="button" class="btn btn-outline-light btn-sm mt-2" data-reset-demo>Reset Sample Data</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Addis Horizon Hotel Prototype</span>
+        <span>All images stored locally in the project folder.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

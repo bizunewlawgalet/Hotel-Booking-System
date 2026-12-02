@@ -10,12 +10,30 @@
   const ADMIN_SESSION_KEY = "hotelAdminSession";
   const ADMIN_EMAIL = "admin@addishorizon.demo";
   const ADMIN_PASSWORD = "admin1234";
+  const ADMIN_CURRENCY_FLAG_MARKUP = Object.freeze({
+    ETB: '<rect width="24" height="4.67" fill="#078930"/><rect y="4.67" width="24" height="4.66" fill="#FCDD09"/><rect y="9.33" width="24" height="4.67" fill="#DA121A"/><circle cx="12" cy="7" r="3.1" fill="#0F47AF"/><path d="m12 4.8.65 1.5 1.62.12-1.24 1.04.4 1.57L12 8.15l-1.43.88.4-1.57-1.24-1.04 1.62-.12z" fill="#FCDD09"/>',
+    USD: '<rect width="24" height="14" fill="#fff"/><path d="M0 0h24v1.08H0zm0 2.15h24v1.08H0zm0 4.3h24v1.08H0zm0 4.3h24v1.08H0zm0 2.17h24V14H0z" fill="#B22234"/><path d="M0 0h10.5v7H0z" fill="#3C3B6E"/><g fill="#fff"><circle cx="2" cy="1.5" r=".35"/><circle cx="5" cy="1.5" r=".35"/><circle cx="8" cy="1.5" r=".35"/><circle cx="3.5" cy="3.4" r=".35"/><circle cx="6.5" cy="3.4" r=".35"/><circle cx="2" cy="5.3" r=".35"/><circle cx="5" cy="5.3" r=".35"/><circle cx="8" cy="5.3" r=".35"/></g>',
+    EUR: '<rect width="24" height="14" fill="#003399"/><g fill="#FFCC00"><circle cx="12" cy="3.1" r=".65"/><circle cx="14.6" cy="3.8" r=".65"/><circle cx="16.3" cy="5.7" r=".65"/><circle cx="16.3" cy="8.3" r=".65"/><circle cx="14.6" cy="10.2" r=".65"/><circle cx="12" cy="10.9" r=".65"/><circle cx="9.4" cy="10.2" r=".65"/><circle cx="7.7" cy="8.3" r=".65"/><circle cx="7.7" cy="5.7" r=".65"/><circle cx="9.4" cy="3.8" r=".65"/></g>',
+    GBP: '<rect width="24" height="14" fill="#012169"/><path d="m0 0 24 14m0-14L0 14" stroke="#fff" stroke-width="3"/><path d="m0 0 24 14m0-14L0 14" stroke="#C8102E" stroke-width="1"/><path d="M12 0v14M0 7h24" stroke="#fff" stroke-width="4"/><path d="M12 0v14M0 7h24" stroke="#C8102E" stroke-width="2"/>',
+    JPY: '<rect width="24" height="14" fill="#fff"/><circle cx="12" cy="7" r="4" fill="#BC002D"/>',
+    CAD: '<rect width="24" height="14" fill="#fff"/><path d="M0 0h5v14H0zm19 0h5v14h-5z" fill="#D80621"/><path d="m12 2-1.2 2.2-1.4-.7.6 2-2 .2 1.5 1.5-1.1 1.1 2.3-.1-.4 2.7 1.7-1.4 1.7 1.4-.4-2.7 2.3.1-1.1-1.1 1.5-1.5-2-.2.6-2-1.4.7z" fill="#D80621"/>',
+    AUD: '<rect width="24" height="14" fill="#012169"/><path d="M0 0 10 6M10 0 0 6" stroke="#fff" stroke-width="1.5"/><path d="M0 0 10 6M10 0 0 6" stroke="#C8102E" stroke-width=".6"/><path d="M5 0v6M0 3h10" stroke="#fff" stroke-width="2"/><path d="M5 0v6M0 3h10" stroke="#C8102E" stroke-width="1"/><g fill="#fff"><circle cx="16" cy="3" r=".65"/><circle cx="20" cy="6" r=".65"/><circle cx="15" cy="10" r=".65"/><circle cx="20" cy="11" r=".65"/></g>',
+    CHF: '<rect width="24" height="14" fill="#D52B1E"/><path d="M10 2h4v3h3v4h-3v3h-4V9H7V5h3z" fill="#fff"/>',
+    INR: '<rect width="24" height="4.67" fill="#FF9933"/><rect y="4.67" width="24" height="4.66" fill="#fff"/><rect y="9.33" width="24" height="4.67" fill="#138808"/><circle cx="12" cy="7" r="2" fill="none" stroke="#000080" stroke-width=".55"/><circle cx="12" cy="7" r=".45" fill="#000080"/>',
+    SAR: '<rect width="24" height="14" fill="#006C35"/><path d="M5 8.5h14" stroke="#fff" stroke-width="1.15" stroke-linecap="round"/><path d="m8 6.3 1.2.7-1.1.7 1.1.7-1.2.7 1.2.7-1.2.7" fill="none" stroke="#fff" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round"/>'
+  });
 
   const IMAGE_PRESETS = [
     { label: "Standard Room Photo", value: "images/rooms/standard-room.jpg" },
     { label: "Deluxe City View Photo", value: "images/rooms/deluxe-room.jpg" },
     { label: "Family Two-Bed Illustration", value: "images/rooms/family-room.svg" },
-    { label: "Executive Suite Photo", value: "images/rooms/suite-room.jpg" }
+    { label: "Executive Suite Photo", value: "images/rooms/suite-room.jpg" },
+    { label: "Twilight Glass Villa House", value: "images/houses/twilight-glass-villa.jpg" },
+    { label: "Courtyard Plunge Pool House", value: "images/houses/courtyard-plunge-house.jpg" },
+    { label: "Skyline Penthouse Living Loft", value: "images/houses/penthouse-sky-loft.jpg" },
+    { label: "Minimalist Terrace Duplex House", value: "images/houses/minimalist-terrace-duplex.jpg" },
+    { label: "Entoto Hillside Cantilever House", value: "images/houses/hillside-cantilever-house.jpg" },
+    { label: "Oak & Linen Villa Master Suite", value: "images/houses/modern-master-villa.jpg" }
   ];
 
   function initAdminLoginPage() {
@@ -52,11 +70,44 @@
     if (!sidebarFooter) return;
 
     App.addCurrencySelector(sidebarFooter);
+    const currencySelect = sidebarFooter.querySelector(".currency-select");
+    const currencyIcon = sidebarFooter.querySelector(".currency-control .header-icon");
+    if (currencySelect && currencyIcon) {
+      const currencyFlag = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      currencyFlag.setAttribute("viewBox", "0 0 24 14");
+      currencyFlag.classList.add("currency-flag");
+      currencyFlag.setAttribute("aria-hidden", "true");
+      const updateCurrencyFlag = () => {
+        currencyFlag.innerHTML = ADMIN_CURRENCY_FLAG_MARKUP[currencySelect.value] || "";
+      };
+      currencyIcon.replaceWith(currencyFlag);
+      currencySelect.setAttribute("aria-label", "Display currency. The flag shows its country or region.");
+      currencySelect.addEventListener("change", updateCurrencyFlag);
+      updateCurrencyFlag();
+    }
+
     App.addThemeToggle(sidebarFooter, "btn btn-outline-light btn-sm");
+    const themeButton = sidebarFooter.querySelector(".theme-toggle");
+    if (themeButton) {
+      themeButton.classList.add("admin-theme-toggle");
+      const themeLabel = document.createElement("span");
+      themeLabel.className = "admin-theme-label";
+      themeLabel.textContent = Storage.getTheme() === "dark" ? "Dark Mode" : "Light Mode";
+      themeButton.appendChild(themeLabel);
+
+      const themeSwitch = document.createElement("span");
+      themeSwitch.className = "admin-theme-switch";
+      themeSwitch.setAttribute("aria-hidden", "true");
+      themeButton.appendChild(themeSwitch);
+      themeButton.addEventListener("click", () => {
+        themeLabel.textContent = Storage.getTheme() === "dark" ? "Dark Mode" : "Light Mode";
+      });
+    }
+
     const logoutButton = document.createElement("button");
     logoutButton.type = "button";
-    logoutButton.className = "btn btn-outline-light btn-sm";
-    logoutButton.textContent = "Admin Logout";
+    logoutButton.className = "btn btn-outline-light btn-sm admin-logout-button";
+    logoutButton.innerHTML = '<span aria-hidden="true">⇥</span> Admin Logout';
     logoutButton.addEventListener("click", () => {
       global.localStorage.removeItem(ADMIN_SESSION_KEY);
       global.location.replace("login.html");
@@ -123,7 +174,7 @@
       }
 
       // Category Distribution Bars
-      const categories = ["Standard", "Deluxe", "Family", "Suite"];
+      const categories = ["Standard", "Deluxe", "Family", "Suite", "Villa"];
       const catChart = document.getElementById("categoryBreakdownChart");
       const maxCount = Math.max(
         1,
@@ -275,7 +326,7 @@
       const cat = categoryFilter.value;
 
       if (categorySummaryEl) {
-        const categories = ["Standard", "Deluxe", "Family", "Suite"];
+        const categories = ["Standard", "Deluxe", "Family", "Suite", "Villa"];
         categorySummaryEl.innerHTML = categories
           .map((c) => {
             const count = rooms.filter((r) => r.category === c).length;

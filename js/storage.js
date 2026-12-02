@@ -17,9 +17,9 @@
     SEEDED: "hotelPrototypeSeedVersion"
   });
 
-  const SEED_VERSION = "2026.1";
+  const SEED_VERSION = "2026.3";
 
-  /** Illustrative sample room dataset aligned with project documentation Appendix A. */
+  /** Illustrative sample room & modern house dataset aligned with Appendix A + Villa expansion. */
   const SEED_ROOMS = [
     {
       id: "R101",
@@ -32,6 +32,12 @@
       sizeSqm: 26,
       facilities: ["Wi-Fi", "TV", "Private bathroom", "Work desk"],
       image: "images/rooms/standard-room.jpg",
+      gallery: [
+        "images/rooms/standard-room.jpg",
+        "images/houses/marble-kitchen-residence.jpg",
+        "images/houses/executive-study-suite.jpg",
+        "images/hotel/hotel-lounge.jpg"
+      ],
       description:
         "Thoughtfully designed standard accommodation featuring a crisp queen bed, high-speed Wi-Fi, flat-screen TV, writing desk, and private bathroom.",
       active: true,
@@ -48,6 +54,12 @@
       sizeSqm: 34,
       facilities: ["Wi-Fi", "TV", "Breakfast", "City view", "Air conditioning"],
       image: "images/rooms/deluxe-room.jpg",
+      gallery: [
+        "images/rooms/deluxe-room.jpg",
+        "images/houses/modern-master-villa.jpg",
+        "images/houses/marble-kitchen-residence.jpg",
+        "images/hotel/hotel-lounge.jpg"
+      ],
       description:
         "Elevated comfort featuring panoramic Addis Ababa skyline views, complimentary morning breakfast, plush king bedding, and curated lounge seating.",
       active: true,
@@ -64,6 +76,12 @@
       sizeSqm: 48,
       facilities: ["Wi-Fi", "Two beds", "Sitting area", "Mini fridge", "Private bathroom"],
       image: "images/rooms/family-room.svg",
+      gallery: [
+        "images/rooms/family-room.svg",
+        "images/houses/marble-kitchen-residence.jpg",
+        "images/houses/courtyard-plunge-house.jpg",
+        "images/hotel/hotel-spa.jpg"
+      ],
       description:
         "Spacious family retreat equipped with two queen beds, an inviting lounge sitting area, and bright windows tailored for up to four guests.",
       active: true,
@@ -80,10 +98,82 @@
       sizeSqm: 62,
       facilities: ["Living area", "Premium view", "Breakfast", "Wi-Fi", "Espresso bar"],
       image: "images/rooms/suite-room.jpg",
+      gallery: [
+        "images/rooms/suite-room.jpg",
+        "images/houses/penthouse-sky-loft.jpg",
+        "images/houses/executive-study-suite.jpg",
+        "images/houses/rooftop-infinity-terrace.jpg"
+      ],
       description:
         "Signature executive suite offering a separate living lounge, dining nook, floor-to-ceiling city horizon views, and complimentary artisan breakfast.",
       active: true,
       featured: true
+    },
+    {
+      id: "V401",
+      number: "401",
+      name: "Twilight Glass Villa House",
+      category: "Villa",
+      capacity: 4,
+      nightlyRate: 7200,
+      floor: "Private Wing",
+      sizeSqm: 115,
+      facilities: ["Private pool", "Glass terrace", "Breakfast", "Marble kitchen", "Wi-Fi"],
+      image: "images/houses/twilight-glass-villa.jpg",
+      gallery: [
+        "images/houses/twilight-glass-villa.jpg",
+        "images/houses/modern-master-villa.jpg",
+        "images/houses/marble-kitchen-residence.jpg",
+        "images/houses/marble-kitchen-residence.jpg"
+      ],
+      description:
+        "Modern two-story cantilevered glass residence featuring a heated reflection pool, private timber terrace, master oak bedroom, and open dining lounge.",
+      active: true,
+      featured: true
+    },
+    {
+      id: "V402",
+      number: "402",
+      name: "Courtyard Plunge Pool House",
+      category: "Villa",
+      capacity: 3,
+      nightlyRate: 6400,
+      floor: "Garden Level",
+      sizeSqm: 95,
+      facilities: ["Plunge pool", "Garden patio", "Firepit lounge", "Wi-Fi", "Breakfast"],
+      image: "images/houses/courtyard-plunge-house.jpg",
+      gallery: [
+        "images/houses/courtyard-plunge-house.jpg",
+        "images/houses/glass-atrium-pavilion.jpg",
+        "images/houses/glass-atrium-pavilion.jpg",
+        "images/houses/marble-kitchen-residence.jpg"
+      ],
+      description:
+        "Minimalist cedar and travertine guest house wrapping around a private turquoise plunge pool, sunlit garden atrium, and evening firepit patio.",
+      active: true,
+      featured: true
+    },
+    {
+      id: "V403",
+      number: "403",
+      name: "Skyline Glass Penthouse House",
+      category: "Villa",
+      capacity: 4,
+      nightlyRate: 8900,
+      floor: "Penthouse Level",
+      sizeSqm: 140,
+      facilities: ["Rooftop deck", "Skyline view", "Study loft", "Private bath", "Espresso bar"],
+      image: "images/houses/penthouse-sky-loft.jpg",
+      gallery: [
+        "images/houses/penthouse-sky-loft.jpg",
+        "images/houses/rooftop-infinity-terrace.jpg",
+        "images/houses/hillside-cantilever-house.jpg",
+        "images/houses/executive-study-suite.jpg"
+      ],
+      description:
+        "Double-height modern glass penthouse residence featuring floating timber stairs, executive study, rooftop infinity terrace, and panoramic sunset views.",
+      active: true,
+      featured: false
     },
     {
       id: "R103",
@@ -96,6 +186,12 @@
       sizeSqm: 28,
       facilities: ["Wi-Fi", "TV", "Private bathroom", "Tea & coffee"],
       image: "images/rooms/standard-room.jpg",
+      gallery: [
+        "images/rooms/standard-room.jpg",
+        "images/houses/minimalist-terrace-duplex.jpg",
+        "images/houses/marble-kitchen-residence.jpg",
+        "images/hotel/hero-hotel.jpg"
+      ],
       description:
         "Quiet twin-compatible room layout suited for colleagues or travel companions seeking reliable workspace amenities and restful daylight.",
       active: true,
@@ -112,6 +208,12 @@
       sizeSqm: 38,
       facilities: ["Wi-Fi", "TV", "Breakfast", "City view", "Sitting area"],
       image: "images/rooms/deluxe-room.jpg",
+      gallery: [
+        "images/rooms/deluxe-room.jpg",
+        "images/houses/minimalist-terrace-duplex.jpg",
+        "images/houses/glass-atrium-pavilion.jpg",
+        "images/hotel/hotel-spa.jpg"
+      ],
       description:
         "Generous deluxe room with space for an extra guest, daily breakfast included, warm brass lighting, and open city-terrace daylight.",
       active: true,
@@ -281,10 +383,38 @@
     }
   }
 
-  /** Populate sample demonstration records only if missing from Local Storage. */
+  /** Populate sample demonstration records only if missing, and upgrade seed rooms non-destructively. */
   function ensureSeeded() {
     if (global.localStorage.getItem(STORAGE_KEYS.ROOMS) === null) {
       safeSet(STORAGE_KEYS.ROOMS, SEED_ROOMS);
+    } else if (safeGet(STORAGE_KEYS.SEEDED, "") !== SEED_VERSION) {
+      const currentRooms = safeGet(STORAGE_KEYS.ROOMS, SEED_ROOMS);
+      if (Array.isArray(currentRooms)) {
+        const seedById = new Map(SEED_ROOMS.map((room) => [room.id, room]));
+        const mergedRooms = currentRooms.map((room) => {
+          const match = seedById.get(room.id);
+          if (!match) return room;
+
+          const migrateHouseImage = (image) =>
+            typeof image === "string" && image.startsWith("images/houses/")
+              ? image.replace(/\.svg$/, ".jpg")
+              : image;
+
+          return {
+            ...room,
+            image: migrateHouseImage(room.image),
+            gallery: Array.isArray(room.gallery)
+              ? room.gallery.map(migrateHouseImage)
+              : clone(match.gallery)
+          };
+        });
+        SEED_ROOMS.forEach((seedRoom) => {
+          if (!mergedRooms.some((r) => r.id === seedRoom.id)) {
+            mergedRooms.push(clone(seedRoom));
+          }
+        });
+        safeSet(STORAGE_KEYS.ROOMS, mergedRooms);
+      }
     }
     if (global.localStorage.getItem(STORAGE_KEYS.CUSTOMERS) === null) {
       safeSet(STORAGE_KEYS.CUSTOMERS, SEED_CUSTOMERS);
@@ -298,7 +428,7 @@
     if (global.localStorage.getItem(STORAGE_KEYS.MESSAGES) === null) {
       safeSet(STORAGE_KEYS.MESSAGES, SEED_MESSAGES);
     }
-    if (global.localStorage.getItem(STORAGE_KEYS.SEEDED) === null) {
+    if (safeGet(STORAGE_KEYS.SEEDED, "") !== SEED_VERSION) {
       safeSet(STORAGE_KEYS.SEEDED, SEED_VERSION);
     }
   }

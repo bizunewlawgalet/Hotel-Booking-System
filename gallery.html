@@ -42,50 +42,94 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a> <span>/</span> <span>Gallery</span>
         </nav>
-        <h1>Hotel &amp; Room Gallery</h1>
-        <p>Click any photograph below to inspect an enlarged view, or filter by property area.</p>
+        <h1>Architectural House &amp; Hotel Gallery</h1>
+        <p>Explore 29 curated hotel exteriors, modern villas, bedrooms, dining, and wellness spaces. Click any card to inspect with keyboard or mouse navigation.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="tab-bar" role="group" aria-label="Gallery category filter">
-          <button type="button" class="tab-btn active" data-gallery-filter="all">All Photos</button>
-          <button type="button" class="tab-btn" data-gallery-filter="hotel">Hotel &amp; Dining</button>
-          <button type="button" class="tab-btn" data-gallery-filter="rooms">Guest Rooms</button>
-          <button type="button" class="tab-btn" data-gallery-filter="wellness">Wellness &amp; Spa</button>
+        <div class="flex-between mb-2">
+          <div class="tab-bar mb-0" style="border-bottom:none; padding-bottom:0;" role="group" aria-label="Gallery category filter">
+            <button type="button" class="tab-btn active" data-gallery-filter="all">All Visuals (29)</button>
+            <button type="button" class="tab-btn" data-gallery-filter="houses">Houses &amp; Hotel Exteriors (7)</button>
+            <button type="button" class="tab-btn" data-gallery-filter="rooms">Suites &amp; Bedrooms (12)</button>
+            <button type="button" class="tab-btn" data-gallery-filter="interiors">Interiors &amp; Dining (5)</button>
+            <button type="button" class="tab-btn" data-gallery-filter="wellness">Pools &amp; Wellness (5)</button>
+          </div>
+          <strong id="galleryCountLabel" class="text-small text-muted">Showing 29 curated visuals</strong>
         </div>
 
         <div id="galleryGrid" class="gallery-grid">
-          <article class="gallery-item" data-category="hotel" tabindex="0">
+          <article class="gallery-item" data-category="houses" tabindex="0">
+            <img src="images/houses/twilight-glass-villa.jpg" alt="Modern luxury villa with curved glass facade at dusk" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Twilight Glass Villa House (V401)</strong>
+              <span>Modern Villas &middot; <span class="currency-display" data-etb="7200">7,200 ETB</span> / Night</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="houses" tabindex="0">
+            <img src="images/houses/courtyard-plunge-house.jpg" alt="Tropical modern villa with balconies, palms, and a gated driveway" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Courtyard Plunge Pool House (V402)</strong>
+              <span>Modern Villas &middot; <span class="currency-display" data-etb="6400">6,400 ETB</span> / Night</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="houses" tabindex="0">
+            <img src="images/houses/hillside-cantilever-house.jpg" alt="Green-roofed modern home in a landscaped rural setting" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Entoto Hillside Cantilever House</strong>
+              <span>Modern Houses &middot; Glass Balcony &amp; Stone Piers</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="houses" tabindex="0">
+            <img src="images/houses/minimalist-terrace-duplex.jpg" alt="White modern two-story home with a dark roof and glass balcony" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Minimalist White &amp; Teak Duplex</strong>
+              <span>Modern Houses &middot; Two-Level Residence</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="houses" tabindex="0">
+            <img src="images/houses/glass-atrium-pavilion.jpg" alt="Contemporary green-and-white villa surrounded by gardens" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Sunlit Glass Atrium House Pavilion</strong>
+              <span>Modern Houses &middot; Biophilic Skylight Courtyard</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="houses" tabindex="0">
             <img src="images/hotel/hero-hotel.jpg" alt="Addis Horizon Hotel exterior travertine facade at golden hour" loading="lazy">
             <div class="gallery-caption">
-              <strong>Hotel Facade &amp; Courtyard Entrance</strong>
-              <span>Exterior &middot; Bole Sub-City</span>
-            </div>
-          </article>
-
-          <article class="gallery-item" data-category="hotel" tabindex="0">
-            <img src="images/hotel/hotel-lounge.jpg" alt="Walnut wood hotel lobby lounge and sunlit cafe terrace" loading="lazy">
-            <div class="gallery-caption">
-              <strong>Zemen Espresso Lounge &amp; Terrace</strong>
-              <span>Dining &amp; Social Spaces</span>
-            </div>
-          </article>
-
-          <article class="gallery-item" data-category="wellness" tabindex="0">
-            <img src="images/hotel/hotel-spa.jpg" alt="Tranquil hotel courtyard pool and stone spa columns" loading="lazy">
-            <div class="gallery-caption">
-              <strong>Courtyard Pool &amp; Wellness Spa</strong>
-              <span>Wellness &amp; Relaxation</span>
+              <strong>Addis Horizon Grand Facade</strong>
+              <span>Main Residence &middot; Bole Sub-City</span>
             </div>
           </article>
 
           <article class="gallery-item" data-category="rooms" tabindex="0">
-            <img src="images/rooms/standard-room.jpg" alt="Contemporary Standard queen hotel room in soft morning light" loading="lazy">
+            <img src="images/houses/penthouse-sky-loft.jpg" alt="Contemporary blue-and-white multistory apartment building with balconies" loading="lazy">
             <div class="gallery-caption">
-              <strong>Standard Queen Room (R101)</strong>
-              <span><span class="currency-display" data-etb="1500">1,500 ETB</span> / Night &middot; 2 Guests</span>
+              <strong>Skyline Glass Penthouse House (V403)</strong>
+              <span>Penthouse &middot; <span class="currency-display" data-etb="8900">8,900 ETB</span> / Night</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/houses/modern-master-villa.jpg" alt="White villa with balconies, potted palms, and a car in the drive" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Oak &amp; Linen Villa Master Suite</strong>
+              <span>Bedroom Architecture &middot; Slatted Timber Wall</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/rooms/suite-room.jpg" alt="Executive Suite living lounge with curved sofa and city skyline" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Horizon Executive Suite (R301)</strong>
+              <span><span class="currency-display" data-etb="5500">5,500 ETB</span> / Night &middot; Living Lounge</span>
             </div>
           </article>
 
@@ -98,6 +142,30 @@
           </article>
 
           <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/rooms/standard-room.jpg" alt="Contemporary Standard queen hotel room in soft morning light" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Standard Queen Room (R101)</strong>
+              <span><span class="currency-display" data-etb="1500">1,500 ETB</span> / Night &middot; 2 Guests</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="interiors" tabindex="0">
+            <img src="images/houses/marble-kitchen-residence.jpg" alt="Grand white mansion with ornate balconies and a fountain" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Marble Island Kitchen &amp; Dining Lounge</strong>
+              <span>House Interiors &middot; Villa Private Dining</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="interiors" tabindex="0">
+            <img src="images/houses/executive-study-suite.jpg" alt="Large white residence with blue roof, balconies, and a covered entrance" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Walnut Executive Study &amp; Reading Lounge</strong>
+              <span>House Interiors &middot; Backlit Library Wall</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="interiors" tabindex="0">
             <img src="images/rooms/family-room.svg" alt="Family Two-Bed Suite architectural illustration with sitting area" loading="lazy">
             <div class="gallery-caption">
               <strong>Family Two-Bed Suite (R201)</strong>
@@ -105,11 +173,123 @@
             </div>
           </article>
 
-          <article class="gallery-item" data-category="rooms" tabindex="0">
-            <img src="images/rooms/suite-room.jpg" alt="Executive Suite living lounge with curved sofa and city skyline" loading="lazy">
+          <article class="gallery-item" data-category="interiors" tabindex="0">
+            <img src="images/hotel/hotel-lounge.jpg" alt="Walnut wood hotel lobby lounge and sunlit cafe terrace" loading="lazy">
             <div class="gallery-caption">
-              <strong>Horizon Executive Suite (R301)</strong>
-              <span><span class="currency-display" data-etb="5500">5,500 ETB</span> / Night &middot; Living Lounge</span>
+              <strong>Zemen Espresso Lounge &amp; Terrace</strong>
+              <span>Dining &amp; Social Spaces</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="wellness" tabindex="0">
+            <img src="images/houses/rooftop-infinity-terrace.jpg" alt="Curved modern office building with a landscaped courtyard and fountain" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Rooftop Infinity Pool &amp; Sky Lounge</strong>
+              <span>Evening Sky Deck &middot; Fire Table</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="wellness" tabindex="0">
+            <img src="images/houses/marble-kitchen-residence.jpg" alt="Grand white mansion with ornate balconies and a fountain" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Travertine Villa Spa Bath Suite</strong>
+              <span>Wellness &middot; Sculptural Soaking Tub</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="wellness" tabindex="0">
+            <img src="images/houses/glass-atrium-pavilion.jpg" alt="Contemporary green-and-white villa surrounded by gardens" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Evening Courtyard Sunken Firepit</strong>
+              <span>Outdoor Living &middot; Lantern Patio</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="wellness" tabindex="0">
+            <img src="images/hotel/hotel-spa.jpg" alt="Tranquil hotel courtyard pool and stone spa columns" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Courtyard Pool &amp; Wellness Spa</strong>
+              <span>Wellness &amp; Relaxation</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="houses" tabindex="0">
+            <img src="images/hotel/hotel-exterior-modern.jpg" alt="Modern hotel exterior with glass balconies and illuminated facade at dusk" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Modern City Hotel Facade</strong>
+              <span>Hotel Exterior &middot; Contemporary Architecture</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/hotel/teal-sea-view-bedroom.jpg" alt="Coastal-inspired guest room with teal furnishings and a balcony sea view" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Teal Sea-View Guest Room</strong>
+              <span>Guest Room &middot; Ocean Balcony</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/hotel/coastal-suite-room.jpg" alt="Seaside suite with a sitting area and ocean-facing balcony" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Coastal Executive Suite</strong>
+              <span>Guest Suite &middot; Ocean View</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="interiors" tabindex="0">
+            <img src="images/hotel/hotel-reception-lobby.jpg" alt="Hotel reception desk in a marble lobby with a concierge" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Marble Reception &amp; Lobby</strong>
+              <span>Hotel Interior &middot; Guest Services</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/hotel/teal-accent-bedroom.jpg" alt="Guest bedroom with teal bed runner and geometric wall art" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Teal Accent Bedroom</strong>
+              <span>Guest Room &middot; Contemporary Design</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/hotel/blue-deluxe-bedroom.jpg" alt="Blue-accented guest room with padded headboard and sitting nook" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Blue Deluxe Bedroom</strong>
+              <span>Deluxe Room &middot; Lounge Seating</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/hotel/bangkok-luxury-suite.jpg" alt="Luxury suite with city views and warm wood finishes" loading="lazy">
+            <div class="gallery-caption">
+              <strong>City-View Luxury Suite</strong>
+              <span>Guest Suite &middot; Evening Skyline</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="wellness" tabindex="0">
+            <img src="images/hotel/poolside-hotel-suite.jpg" alt="Hotel pool terrace beside a modern seaside guest room at dusk" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Poolside Suite at Dusk</strong>
+              <span>Pool &amp; Wellness &middot; Evening Retreat</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/hotel/city-view-bedroom.jpg" alt="Classic hotel bedroom with a large bed and city-facing window" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Classic City-View Bedroom</strong>
+              <span>Guest Room &middot; City View</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="rooms" tabindex="0">
+            <img src="images/hotel/panoramic-luxury-suite.jpg" alt="Panoramic hotel suite with lounge seating and skyline views" loading="lazy">
+            <div class="gallery-caption">
+              <strong>Panoramic Skyline Suite</strong>
+              <span>Guest Suite &middot; Lounge &amp; City View</span>
             </div>
           </article>
         </div>

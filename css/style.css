@@ -413,8 +413,9 @@ p {
 .brand-panel-image {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: fill;
+  height: auto;
+  max-height: 90px;
+  object-fit: contain;
 }
 
 .site-header .currency-control {
@@ -760,16 +761,16 @@ p {
   box-shadow: none;
 }
 
-/* Hero Section */
+/* Hero Section — Modernized Architectural Showcase */
 .hero {
   position: relative;
-  min-height: 540px;
+  min-height: 580px;
   display: flex;
   align-items: center;
   background-color: var(--color-obsidian);
   color: var(--color-text-inverse);
   overflow: hidden;
-  padding-block: 4.5rem 5.5rem;
+  padding-block: 4.5rem 6rem;
 }
 
 .hero-bg {
@@ -778,7 +779,8 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.48;
+  opacity: 0.52;
+  transform: scale(1.02);
 }
 
 .hero-overlay {
@@ -786,16 +788,58 @@ p {
   inset: 0;
   background: linear-gradient(
     115deg,
-    rgba(19, 27, 36, 0.92) 0%,
-    rgba(19, 27, 36, 0.72) 55%,
-    rgba(19, 27, 36, 0.42) 100%
+    rgba(15, 22, 30, 0.94) 0%,
+    rgba(19, 27, 36, 0.74) 55%,
+    rgba(19, 27, 36, 0.34) 100%
   );
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.28fr 0.72fr;
+  gap: 2.25rem;
+  align-items: center;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
   max-width: 720px;
+}
+
+.hero-stats-panel {
+  background: rgba(19, 27, 36, 0.68);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(213, 171, 102, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-stat-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+}
+
+.hero-stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-gold-light);
+  line-height: 1.15;
+}
+
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: #e4ddd0;
 }
 
 .hero-badge {
@@ -991,6 +1035,28 @@ p {
   justify-content: space-between;
   align-items: flex-start;
   gap: 0.5rem;
+}
+
+.room-photo-pill {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  background: rgba(19, 27, 36, 0.78);
+  backdrop-filter: blur(6px);
+  color: #f8f5ef;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(213, 171, 102, 0.45);
+}
+
+.lightbox-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
 }
 
 .room-category-tag {
@@ -1311,6 +1377,88 @@ textarea.form-control {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+}
+
+.details-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.65rem;
+  background: var(--color-surface-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.details-thumb-btn {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  aspect-ratio: 4 / 3;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.details-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details-thumb-btn.active,
+.details-thumb-btn:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+/* Modern Architectural Showcase Strip */
+.showcase-mosaic {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 1rem;
+}
+
+.showcase-tile {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-obsidian);
+}
+
+.showcase-tile--tall {
+  grid-row: 1 / 3;
+}
+
+.showcase-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.showcase-tile:hover img {
+  transform: scale(1.05);
+}
+
+.showcase-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(19, 27, 36, 0.88) 100%);
+  color: #ffffff;
+}
+
+.showcase-overlay strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+.showcase-overlay span {
+  font-size: 0.78rem;
+  color: var(--color-gold-light);
 }
 
 .booking-sidebar-card {

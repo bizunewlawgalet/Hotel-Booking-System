@@ -716,7 +716,18 @@
     if (!grid) return;
 
     const filterButtons = document.querySelectorAll("[data-gallery-filter]");
-    const items = grid.querySelectorAll(".gallery-item");
+    const items = Array.from(grid.querySelectorAll(".gallery-item"));
+    const countBanner = document.getElementById("galleryCountLabel");
+
+    function getVisibleItems() {
+      return items.filter((item) => !item.classList.contains("d-none"));
+    }
+
+    function updateGalleryCount() {
+      if (!countBanner) return;
+      const visible = getVisibleItems().length;
+      countBanner.textContent = `Showing ${visible} of ${items.length} architectural hotel & modern house visuals`;
+    }
 
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -727,34 +738,78 @@
           const match = category === "all" || item.dataset.category === category;
           item.classList.toggle("d-none", !match);
         });
+        updateGalleryCount();
       });
     });
 
+    function openGalleryIndex(visibleList, currentIndex) {
+      const item = visibleList[currentIndex];
+      if (!item) return;
+      const img = item.querySelector("img");
+      const title = item.querySelector("strong")?.textContent || "Hotel Photo";
+      const caption = item.querySelector(".gallery-caption > span")?.innerHTML || "";
+      if (!img) return;
+
+      showDetailModal({
+        title: `${title} (${currentIndex + 1} / ${visibleList.length})`,
+        bodyHtml: `
+          <img src="${escapeHtml(img.getAttribute("src"))}" alt="${escapeHtml(
+          img.getAttribute("alt")
+        )}" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; margin-bottom:0.85rem;">
+          <p class="mb-0 text-muted">${caption}</p>
+          <div class="lightbox-nav">
+            <button type="button" class="btn btn-outline btn-sm" id="galleryPrevBtn">&larr; Previous</button>
+            <span class="text-small text-muted">Use arrow keys to browse</span>
+            <button type="button" class="btn btn-outline btn-sm" id="galleryNextBtn">Next &rarr;</button>
+          </div>
+        `
+      });
+      updateCurrencyDisplays();
+
+      const prevBtn = document.getElementById("galleryPrevBtn");
+      const nextBtn = document.getElementById("galleryNextBtn");
+      const goPrev = () => openGalleryIndex(visibleList, (currentIndex - 1 + visibleList.length) % visibleList.length);
+      const goNext = () => openGalleryIndex(visibleList, (currentIndex + 1) % visibleList.length);
+
+      if (prevBtn) prevBtn.addEventListener("click", goPrev);
+      if (nextBtn) nextBtn.addEventListener("click", goNext);
+
+      const modalBackdrop = document.getElementById("appModalBackdrop");
+      const onArrow = (ev) => {
+        if (!modalBackdrop || !modalBackdrop.classList.contains("is-open")) {
+          document.removeEventListener("keydown", onArrow);
+          return;
+        }
+        if (ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          document.removeEventListener("keydown", onArrow);
+          goPrev();
+        } else if (ev.key === "ArrowRight") {
+          ev.preventDefault();
+          document.removeEventListener("keydown", onArrow);
+          goNext();
+        }
+      };
+      document.addEventListener("keydown", onArrow);
+    }
+
     items.forEach((item) => {
-      const openItemModal = () => {
-        const img = item.querySelector("img");
-        const title = item.querySelector("strong")?.textContent || "Hotel Photo";
-        const caption = item.querySelector("span")?.textContent || "";
-        if (!img) return;
-        showDetailModal({
-          title,
-          bodyHtml: `
-            <img src="${escapeHtml(img.getAttribute("src"))}" alt="${escapeHtml(
-            img.getAttribute("alt")
-          )}" style="width:100%; border-radius:8px; margin-bottom:0.85rem;">
-            <p class="mb-0 text-muted">${escapeHtml(caption)}</p>
-          `
-        });
+      const triggerModal = () => {
+        const visibleList = getVisibleItems();
+        const idx = Math.max(0, visibleList.indexOf(item));
+        openGalleryIndex(visibleList, idx);
       };
 
-      item.addEventListener("click", openItemModal);
+      item.addEventListener("click", triggerModal);
       item.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openItemModal();
+          triggerModal();
         }
       });
     });
+
+    updateGalleryCount();
   }
 
   document.addEventListener("DOMContentLoaded", () => {

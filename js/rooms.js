@@ -40,6 +40,8 @@
           availability ? availability.reason : "Room unavailable"
         )}">Unavailable</button>`;
 
+    const galleryCount = Array.isArray(room.gallery) && room.gallery.length > 1 ? room.gallery.length : 0;
+
     return `
       <article class="room-card" data-room-id="${App.escapeHtml(room.id)}">
         <div class="room-card-media">
@@ -50,6 +52,7 @@
             <span class="room-category-tag">${App.escapeHtml(room.category)}</span>
             ${statusBadge}
           </div>
+          ${galleryCount ? `<span class="room-photo-pill">${galleryCount} Photos</span>` : ""}
         </div>
         <div class="room-card-body">
           <div class="room-card-top">
@@ -88,7 +91,7 @@
     if (featuredGrid) {
       const rooms = Storage.getRooms()
         .filter((r) => r.active && r.featured)
-        .slice(0, 4);
+        .slice(0, 6);
       featuredGrid.innerHTML = rooms.map((r) => createRoomCardHtml(r)).join("");
     }
 
@@ -347,14 +350,35 @@
     const facilitiesHtml = (room.facilities || [])
       .map((f) => `<span class="chip">&#10003; ${App.escapeHtml(f)}</span>`)
       .join("");
+    const galleryImages =
+      Array.isArray(room.gallery) && room.gallery.length > 0 ? room.gallery : [room.image];
+    const thumbsHtml =
+      galleryImages.length > 1
+        ? `<div class="details-thumbs" role="group" aria-label="Room photo angles">
+            ${galleryImages
+              .map(
+                (src, idx) => `
+              <button type="button" class="details-thumb-btn ${idx === 0 ? "active" : ""}" data-detail-thumb="${App.resolvePath(
+                  App.escapeHtml(src)
+                )}" aria-label="View photo ${idx + 1} of ${App.escapeHtml(room.name)}">
+                <img src="${App.resolvePath(App.escapeHtml(src))}" alt="${App.escapeHtml(room.name)} view ${
+                  idx + 1
+                }" loading="lazy">
+              </button>
+            `
+              )
+              .join("")}
+          </div>`
+        : "";
 
     root.innerHTML = `
       <div class="details-layout">
         <div>
           <div class="details-gallery mb-3">
-            <img class="details-main-img" src="${App.resolvePath(App.escapeHtml(room.image))}" alt="${App.escapeHtml(
-      room.name
-    )} interior photograph">
+            <img id="roomDetailsMainImg" class="details-main-img" src="${App.resolvePath(
+              App.escapeHtml(galleryImages[0])
+            )}" alt="${App.escapeHtml(room.name)} interior photograph">
+            ${thumbsHtml}
           </div>
 
           <div class="card mb-3">
@@ -461,6 +485,18 @@
         </aside>
       </div>
     `;
+
+    const mainDetailImg = document.getElementById("roomDetailsMainImg");
+    const thumbButtons = root.querySelectorAll("[data-detail-thumb]");
+    if (mainDetailImg && thumbButtons.length > 0) {
+      thumbButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mainDetailImg.src = btn.dataset.detailThumb;
+          thumbButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+    }
 
     const form = document.getElementById("detailsQuickCheckForm");
     const checkInEl = document.getElementById("detailCheckIn");

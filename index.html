@@ -40,19 +40,41 @@
     <section class="hero">
       <img src="images/hotel/hero-hotel.jpg" alt="Addis Horizon Hotel sunlit stone facade and main entrance" class="hero-bg">
       <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <span class="hero-badge">Bole Sub-City &middot; Addis Ababa, Ethiopia</span>
-        <h1>Refined Comfort &amp; Effortless Room Reservations</h1>
-        <p class="hero-lead">
-          Explore curated room categories, verify date availability in real time, and estimate your stay in ETB or a selected currency equivalent.
-        </p>
-        <div class="hero-actions">
-          <a href="rooms.html" class="btn btn-gold btn-lg">Explore All Rooms</a>
-          <a href="booking.html" class="btn btn-outline-light btn-lg">Reserve Now</a>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <span class="hero-badge">Bole Sub-City &middot; Addis Ababa, Ethiopia</span>
+          <h1>Refined Comfort &amp; Modern Residence Reservations</h1>
+          <p class="hero-lead">
+            Explore curated hotel suites, cantilevered glass villas, and courtyard plunge-pool houses. Verify date availability in real time and estimate your stay in ETB or a selected currency equivalent.
+          </p>
+          <div class="hero-actions">
+            <a href="rooms.html" class="btn btn-gold btn-lg">Explore Rooms &amp; Houses</a>
+            <a href="gallery.html" class="btn btn-outline-light btn-lg">View 29-Photo Gallery</a>
+            <a href="booking.html" class="btn btn-outline-light btn-lg">Reserve Now</a>
+          </div>
+          <a href="#availabilitySearch" class="hero-scroll-link" data-scroll-next>
+            Scroll to availability <span aria-hidden="true">&darr;</span>
+          </a>
         </div>
-        <a href="#availabilitySearch" class="hero-scroll-link" data-scroll-next>
-          Scroll to availability <span aria-hidden="true">&darr;</span>
-        </a>
+
+        <aside class="hero-stats-panel" aria-label="Property highlights">
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">29+</span>
+            <span class="hero-stat-label">Hotel &amp; House Visuals</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">9</span>
+            <span class="hero-stat-label">Suites &amp; Modern Glass Villas</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">10</span>
+            <span class="hero-stat-label">Live Display Currencies</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">24/7</span>
+            <span class="hero-stat-label">Instant Overlap Checks</span>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -87,6 +109,7 @@
                 <option value="Deluxe">Deluxe</option>
                 <option value="Family">Family</option>
                 <option value="Suite">Suite</option>
+                <option value="Villa">Modern Villa &amp; House</option>
               </select>
               <span class="field-error"></span>
             </div>
@@ -118,6 +141,72 @@
         </div>
 
         <div id="featuredRoomsGrid" class="room-grid"></div>
+        <div class="section-scroll-control">
+          <a href="#modernResidences" class="section-scroll-link" data-scroll-next>
+            Continue <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="modernResidences" class="section home-scroll-target">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Architectural Collection</span>
+            <h2 class="section-title">Modernized Houses, Villas &amp; Sky Residences</h2>
+            <p class="section-subtitle">
+              Preview our expanded contemporary house architecture featuring glass walls, courtyard plunge pools, rooftop infinity decks, and sunlit atrium interiors.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <a href="rooms.html?category=Villa" class="btn btn-primary">Book a Modern Villa</a>
+            <a href="gallery.html" class="btn btn-outline">Open Full Gallery (29) &rarr;</a>
+          </div>
+        </div>
+
+        <div class="showcase-mosaic">
+          <a href="room-details.html?id=V401" class="showcase-tile showcase-tile--tall">
+            <img src="images/houses/twilight-glass-villa.jpg" alt="Modern luxury villa with curved glass facade at dusk" loading="lazy">
+            <div class="showcase-overlay">
+              <strong>Twilight Glass Villa House (V401)</strong>
+              <span>Cantilevered Architecture &middot; Private Reflection Pool</span>
+            </div>
+          </a>
+
+          <a href="room-details.html?id=V402" class="showcase-tile">
+            <img src="images/houses/courtyard-plunge-house.jpg" alt="Tropical modern villa with balconies, palms, and a gated driveway" loading="lazy">
+            <div class="showcase-overlay">
+              <strong>Courtyard Plunge Pool House (V402)</strong>
+              <span>Cedar Pavilion &middot; Garden Patio</span>
+            </div>
+          </a>
+
+          <a href="room-details.html?id=V403" class="showcase-tile">
+            <img src="images/houses/penthouse-sky-loft.jpg" alt="Contemporary blue-and-white multistory apartment building with balconies" loading="lazy">
+            <div class="showcase-overlay">
+              <strong>Skyline Glass Penthouse (V403)</strong>
+              <span>Double-Height Loft &middot; Floating Stairs</span>
+            </div>
+          </a>
+
+          <a href="gallery.html" class="showcase-tile">
+            <img src="images/houses/rooftop-infinity-terrace.jpg" alt="Curved modern office building with a landscaped courtyard and fountain" loading="lazy">
+            <div class="showcase-overlay">
+              <strong>Rooftop Infinity Sky Lounge</strong>
+              <span>Panoramic Evening Skyline Deck</span>
+            </div>
+          </a>
+
+          <a href="gallery.html" class="showcase-tile">
+            <img src="images/houses/hillside-cantilever-house.jpg" alt="Green-roofed modern home in a landscaped rural setting" loading="lazy">
+            <div class="showcase-overlay">
+              <strong>Entoto Hillside Glass Residence</strong>
+              <span>Stone Pier &amp; Sunset Balcony</span>
+            </div>
+          </a>
+        </div>
+
         <div class="section-scroll-control">
           <a href="#whyStay" class="section-scroll-link" data-scroll-next>
             Continue <span aria-hidden="true">&darr;</span>

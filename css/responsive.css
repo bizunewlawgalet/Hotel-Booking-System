@@ -204,8 +204,24 @@
 
   .filter-layout,
   .details-layout,
-  .booking-layout {
+  .booking-layout,
+  .hero-layout {
     grid-template-columns: 1fr;
+  }
+
+  .showcase-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .showcase-tile--tall {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .showcase-tile:not(.showcase-tile--tall) {
+    aspect-ratio: 4 / 3;
   }
 
   .filter-panel,
@@ -230,10 +246,15 @@
 
   .room-grid,
   .gallery-grid,
+  .showcase-mosaic,
   .grid-2,
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
+  }
+
+  .details-thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .search-form-grid {
